@@ -45,3 +45,7 @@
 ## V4.4
 - Added conceptual single-pole heat pump wiring trainer, five fault cases and six simulated AC voltage test points.
 - Syntax checks and five scenario reading assertions passed. No real electrical measurements or browser tests performed. Simulator assumes defined load and return paths; not a manufacturer schematic. New trainer position uses existing storage; selected case is not persisted. No paid services.
+
+## V4.5
+- Added manifold trainer with five illustrative cooling cases, two analog gauge graphics, SH/SC input and feedback.
+- All five expected SH/SC pairs verified by executable assertions; inline syntax checks passed. Pressure/saturation pairs are illustrative, not validated refrigerant property data. Browser execution, deployment and selected case persistence unverified. No paid services.
