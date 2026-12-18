@@ -76,3 +76,6 @@
 
 ## V6.0 RC1–RC2
 Integrated execution of 27 script sections with mock DOM and storage confirmed 60 lessons, 440 bank questions, unique IDs, valid answer structure and 22 EPA pool items. RC2 adds a default meter selection guard. All 19 tested startup positions executed without exception; four legacy lab positions need resume-state checks (-4 through -7). Mock DOM is not browser acceptance. Actual deployment, mobile, regulatory and PT data verification remain open.
+
+## V6.0 RC3
+Legacy laboratory routes share current=-4 with hvacV35.last selecting -4 through -7. Added fallback for missing or invalid subroute. Five integrated mock DOM/storage startup tests passed, including preservation of two completed lesson IDs and notes. Actual browser acceptance and technical source verification remain outstanding.
