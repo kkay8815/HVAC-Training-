@@ -15,13 +15,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [lesson, adaptive, calculator, exam, restore]
+        case: [navigation, lesson, adaptive, calculator, exam, restore]
     env:
       TEST_CASE: ${{ matrix.case }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install playwright==1.51.0
       - name: Browser smoke tests
+        shell: bash
         run: |
           set -o pipefail
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/hvac-http.log 2>&1 &
@@ -38,10 +39,11 @@ jobs:
                   page.goto("http://127.0.0.1:8765/index.html")
                   assert page.evaluate("audit59().bank")==448
                   assert page.evaluate("audit59().unique && audit59().answers")
-                  for route in ["meterLab","refLab","examLab","reviewLab","bank38","dashboard40","epaGuide41","wiring44","manifoldLab45","examHome46","report48","ptLab54","lab56","qa59"]:
-                      page.evaluate(route+"()")
-                      assert page.locator("#content").inner_text().strip()
-                  print(engine.name, 'navigation passed', flush=True)
+                  if os.environ["TEST_CASE"] == "navigation":
+                      for route in ["meterLab","refLab","examLab","reviewLab","bank38","dashboard40","epaGuide41","wiring44","manifoldLab45","examHome46","report48","ptLab54","lab56","qa59"]:
+                          page.evaluate(route+"()")
+                          assert page.locator("#content").inner_text().strip()
+                      print(engine.name, 'navigation passed', flush=True)
                   if os.environ["TEST_CASE"] == "lesson":
                       page.evaluate("show(0)")
                       page.evaluate("answer(lessons[0].quiz[2])")
