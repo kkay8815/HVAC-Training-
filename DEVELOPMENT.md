@@ -49,3 +49,7 @@
 ## V4.5
 - Added manifold trainer with five illustrative cooling cases, two analog gauge graphics, SH/SC input and feedback.
 - All five expected SH/SC pairs verified by executable assertions; inline syntax checks passed. Pressure/saturation pairs are illustrative, not validated refrigerant property data. Browser execution, deployment and selected case persistence unverified. No paid services.
+
+## V4.6
+- Added timed EPA-focused and mixed technical practice exams, randomized sampling, navigation, scoring and answer review.
+- Syntax checks and three assertions for scoring, sample length and unique selection passed. Active exam is in memory only; reload loses answers. Timer and browser interactions unverified. No new bank items or paid services.
