@@ -115,3 +115,6 @@ Run 50238539046 passed nine of ten Chromium and WebKit acceptance jobs. The new 
 
 ## V6.0 RC62
 RC61 run 50239265928 passed all ten acceptance suites in Chromium and WebKit. RC62 expands the multi-stage practical service-call examination from 12 to 20 cases by adding condensate safety, gas furnace lockout, excessive auxiliary heat, short cycling, low-voltage fuse, room humidity, ductless heating and breaker-trip scenarios. Each new case uses three evidence-led stages and avoids bypass or repeated-reset instructions. Structural, syntax and browser regression results pending.
+
+## V6.0 RC63
+RC62 run 50239764187 passed all ten acceptance suites in Chromium and WebKit. RC63 expands the practical examination from 20 to 30 cases with evaporator freeze, silent compressor, contactor chatter, electric heat, intermittent thermostat power, economizer, water-source heat pump, fan off-delay, piping vibration and high discharge-temperature scenarios. Acceptance now verifies the thirtieth case by title and selection in addition to the total count. Structural, syntax and browser regression results pending.
