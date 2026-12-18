@@ -12,6 +12,12 @@ jobs:
     runs-on: ubuntu-24.04
     container: mcr.microsoft.com/playwright/python:v1.51.0-noble
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [lesson, adaptive, calculator, exam, restore]
+    env:
+      TEST_CASE: ${{ matrix.case }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install playwright==1.51.0
@@ -22,7 +28,7 @@ jobs:
           sleep 2
           python -u - <<'PY' 2>&1 | tee acceptance.log
           from playwright.sync_api import sync_playwright
-          from pathlib import Path
+          import os
           with sync_playwright() as p:
               for engine, viewport in [(p.chromium, {"width":1280,"height":800}), (p.webkit, {"width":390,"height":844})]:
                   browser=engine.launch()
@@ -36,48 +42,52 @@ jobs:
                       page.evaluate(route+"()")
                       assert page.locator("#content").inner_text().strip()
                   print(engine.name, 'navigation passed', flush=True)
-                  # Isolated browser context: no real learner records.
-                  page.evaluate("show(0)")
-                  page.evaluate("answer(lessons[0].quiz[2])")
-                  assert page.evaluate("done.includes(0)")
-                  page.reload()
-                  assert page.evaluate("done.includes(0)")
-                  print(engine.name, "lesson persistence passed", flush=True)
-                  page.evaluate("adaptive55()")
-                  first=page.evaluate("pool38()[0].id")
-                  page.evaluate("pick38((pool38()[0].correct+1)%pool38()[0].options.length)")
-                  assert page.evaluate("(id)=>!!p38.answers[id] && !pool38().some(q=>q.id===id)",first)
-                  page.evaluate("move38(1)")
-                  print(engine.name, "adaptive passed", flush=True)
-                  page.evaluate("ptLab54()")
-                  page.locator("#fluid54").select_option("2")
-                  page.locator("#pressure54").fill("118")
-                  page.locator("#pipe54").fill("50")
-                  page.locator("#mode54").select_option("sh")
-                  assert "Superheat: 10.0" in page.locator("#result54").inner_text()
-                  print(engine.name, "calculator passed", flush=True)
-                  page.evaluate("examHome46();startExam46(false)")
-                  page.evaluate("answer46(0)")
-                  page.reload()
-                  assert page.evaluate("Object.keys(exam46.answers).length===1")
-                  page.evaluate("finish46()")
-                  assert page.evaluate("exam46.finished")
-                  print(engine.name, "exam passed", flush=True)
-                  page.evaluate("dashboard40()")
-                  page.once("dialog", lambda d: d.accept())
-                  import json
-                  payload={"format":"hvac-academy-backup","version":1,"data":{"hvacDone":"[0,2]","hvacNotes":"acceptance test"}}
-                  page.locator("#backupFile40").set_input_files({"name":"backup.json","mimeType":"application/json","buffer":json.dumps(payload).encode()})
-                  with page.expect_navigation():
-                      page.evaluate("()=>{restore40()}")
-                  assert page.evaluate("done.includes(2)")
-                  assert page.evaluate("localStorage.getItem('hvacNotes')")=="acceptance test"
+                  if os.environ["TEST_CASE"] == "lesson":
+                      page.evaluate("show(0)")
+                      page.evaluate("answer(lessons[0].quiz[2])")
+                      assert page.evaluate("done.includes(0)")
+                      page.reload()
+                      assert page.evaluate("done.includes(0)")
+                      print(engine.name, "lesson persistence passed", flush=True)
+                  if os.environ["TEST_CASE"] == "adaptive":
+                      page.evaluate("adaptive55()")
+                      first=page.evaluate("pool38()[0].id")
+                      page.evaluate("pick38((pool38()[0].correct+1)%pool38()[0].options.length)")
+                      assert page.evaluate("(id)=>!!p38.answers[id] && !pool38().some(q=>q.id===id)",first)
+                      page.evaluate("move38(1)")
+                      print(engine.name, "adaptive passed", flush=True)
+                  if os.environ["TEST_CASE"] == "calculator":
+                      page.evaluate("ptLab54()")
+                      page.locator("#fluid54").select_option("2")
+                      page.locator("#pressure54").fill("118")
+                      page.locator("#pipe54").fill("50")
+                      page.locator("#mode54").select_option("sh")
+                      assert "Superheat: 10.0" in page.locator("#result54").inner_text()
+                      print(engine.name, "calculator passed", flush=True)
+                  if os.environ["TEST_CASE"] == "exam":
+                      page.evaluate("examHome46();startExam46(false)")
+                      page.evaluate("answer46(0)")
+                      page.reload()
+                      assert page.evaluate("Object.keys(exam46.answers).length===1")
+                      page.evaluate("finish46()")
+                      assert page.evaluate("exam46.finished")
+                      print(engine.name, "exam passed", flush=True)
+                  if os.environ["TEST_CASE"] == "restore":
+                      page.evaluate("dashboard40()")
+                      page.once("dialog", lambda d: d.accept())
+                      import json
+                      payload={"format":"hvac-academy-backup","version":1,"data":{"hvacDone":"[0,2]","hvacNotes":"acceptance test"}}
+                      page.locator("#backupFile40").set_input_files({"name":"backup.json","mimeType":"application/json","buffer":json.dumps(payload).encode()})
+                      with page.expect_navigation():
+                          page.evaluate("()=>{restore40()}")
+                      assert page.evaluate("done.includes(2)")
+                      assert page.evaluate("localStorage.getItem('hvacNotes')")=="acceptance test"
                   assert not errors, errors
                   browser.close()
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: acceptance-log
+          name: acceptance-log-${{ matrix.case }}
           path: acceptance.log
           retention-days: 7
