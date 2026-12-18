@@ -127,3 +127,5 @@ RC64 run 50240789844 passed all ten acceptance suites in Chromium and WebKit. RC
 
 ## V6.0 RC66
 RC65 run 50241987948 passed all eleven acceptance suites in Chromium and WebKit. RC66 introduces a collapsed-first learning interface. Lesson guides, knowledge checks, simulators, exercises, reference panels and evidence blocks are organized as futuristic accordion cards that remain closed until selected. Course-navigation groups also default closed. Per-page Expand all and Collapse all controls support faster review. A twelfth acceptance job verifies default collapse, individual expansion, bulk controls and closed navigation groups. Regression result pending.
+
+RC66 run 50243147691 passed ten of twelve suites, including the new accordion suite. Equipment and practical failures were acceptance-harness visibility assumptions: a second collapsed equipment panel was not revealed, and the hidden final option was read with visible-text semantics. The interface behavior was correct. RC66.1 updates the harness to reveal the specific panel and use DOM text for the collapsed option. Rerun pending.

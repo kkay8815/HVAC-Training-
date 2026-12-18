@@ -109,6 +109,7 @@ jobs:
                       reveal("#def26")
                       page.locator("#def26").select_option("1")
                       assert "typically stopped" in page.locator("#defResult26").inner_text()
+                      reveal("#rv27")
                       page.locator("#rv27").select_option("cool")
                       assert "discharge to outdoor coil" in page.locator("#rvResult27").inner_text()
                       page.evaluate("show(11)")
@@ -119,7 +120,7 @@ jobs:
                   if os.environ["TEST_CASE"] == "practical":
                       page.evaluate("show(11)")
                       assert page.locator("#caseSelect33 option").count()==40
-                      assert page.locator("#caseSelect33 option").last.inner_text()=="Heat pump trips low-pressure protection in heating"
+                      assert page.locator("#caseSelect33 option").last.text_content()=="Heat pump trips low-pressure protection in heating"
                       reveal("#caseSelect33")
                       page.locator("#caseSelect33").select_option("39")
                       assert page.evaluate("case33===39")
