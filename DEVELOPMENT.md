@@ -100,3 +100,6 @@ Retrieved Hudson Technologies pressure-temperature chart page 2 and Honeywell Ge
 
 ## Browser acceptance infrastructure
 Run 50230827207 failed at browser dependency installation; application tests skipped. Workflow updated in 11436fdc0c01956ab55a84a834ce910b59d0ab39 to use matching preinstalled Playwright container. Run 50230909040 observed in progress at container initialization. No browser acceptance result yet. Technical source verification remains open.
+
+## Browser smoke acceptance result
+Run 50230909040, job 154920430887, completed successfully. Chromium desktop and WebKit mobile viewport smoke tests passed for startup, 448 bank items, answer integrity and 14 route invocations without uncaught page errors. This is not full interaction, physical-device, deployed-site or technical accuracy acceptance.
