@@ -18,6 +18,8 @@ jobs:
       - name: Browser smoke tests
         run: |
           set -o pipefail
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/hvac-http.log 2>&1 &
+          sleep 2
           python -u - <<'PY' 2>&1 | tee acceptance.log
           from playwright.sync_api import sync_playwright
           from pathlib import Path
@@ -27,7 +29,7 @@ jobs:
                   page=browser.new_page(viewport=viewport)
                   errors=[]
                   page.on("pageerror", lambda e: errors.append(str(e)))
-                  page.goto(Path("index.html").resolve().as_uri())
+                  page.goto("http://127.0.0.1:8765/index.html")
                   assert page.evaluate("audit59().bank")==448
                   assert page.evaluate("audit59().unique && audit59().answers")
                   for route in ["meterLab","refLab","examLab","reviewLab","bank38","dashboard40","epaGuide41","wiring44","manifoldLab45","examHome46","report48","ptLab54","lab56","qa59"]:
