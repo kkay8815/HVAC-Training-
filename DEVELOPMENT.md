@@ -53,3 +53,9 @@
 ## V4.6
 - Added timed EPA-focused and mixed technical practice exams, randomized sampling, navigation, scoring and answer review.
 - Syntax checks and three assertions for scoring, sample length and unique selection passed. Active exam is in memory only; reload loses answers. Timer and browser interactions unverified. No new bank items or paid services.
+
+## V4.7–V5.0 beta
+- V4.7: 20 conceptual practice questions; 386 total including lesson quizzes.
+- V4.8: local timed exam persistence and competency report.
+- V4.9: portable exam backups and history validation.
+- V5.0 beta: consolidated startup after all modules load, mobile touch target and text wrapping CSS, print CSS. Seven route assertions and syntax checks passed. Browser rendering, live deployment, migration and regulatory validation remain unverified. 114 practice items remain to reach 500. Zero paid services.
