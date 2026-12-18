@@ -116,7 +116,7 @@ document.querySelector('header h1').textContent='HVAC Training Academy • V4.2'
 function resumeRoute43(last,flags){if(flags.bank)return 'bank';if(flags.equipment)return 'equipment';if(flags.page==='circuit'||flags.page==='calls')return flags.page;let n=last===-4?flags.lab:last;return ({'-1':'lab','-2':'worksheet','-3':'sim','-4':'meter','-5':'ref','-6':'exam','-7':'review','-11':'bank','-12':'dashboard','-13':'epa'})[n]||'lesson'}
 function start43(){let route=resumeRoute43(last,{bank:p38.active,equipment:p37.active,page:state36.page,lab:v35.last});let routes={bank:bank38,equipment:equipment37,circuit:circuit36,calls:calls36,lab,worksheet,sim,meter:meterLab,ref:refLab,exam:examLab,review:reviewLab,dashboard:dashboard40,epa:epaGuide41};if(routes[route])routes[route]();else show(Number.isInteger(last)&&last>=0&&last<lessons.length?last:0)}
 const dash43=dashboard40;dashboard40=function(){dash43();persist()};const epa43=epaGuide41;epaGuide41=function(){epa43();persist()};
-document.querySelector('header h1').textContent='HVAC Training Academy • V4.3';start43();
+document.querySelector('header h1').textContent='HVAC Training Academy • V4.3';
 </script><script>
 const faults44=[
 ['Healthy system',true,true,true,true,'Normal operation'],
@@ -132,7 +132,7 @@ function draw44(){let f=faults44[selected44],r=readings44(f),color=r.closed?'#16
 function measure44(){let r=readings44(faults44[selected44]);$('meter44').textContent=r[$('point44').value].toFixed(1)+' VAC'}
 const route44=resumeRoute43;resumeRoute43=function(n,f){return n===-14&&!f.bank&&!f.equipment&&!f.page?'wiring':route44(n,f)};
 const start44=start43;start43=function(){if(resumeRoute43(last,{bank:p38.active,equipment:p37.active,page:state36.page,lab:v35.last})==='wiring')wiring44();else start44()};
-document.querySelector('header h1').textContent='HVAC Training Academy • V4.4';nav();if(last===-14)wiring44();
+document.querySelector('header h1').textContent='HVAC Training Academy • V4.4';nav();
 </script><script>
 const manifold45=[
 ['Baseline',120,340,40,105,50,95,'Normal illustrative baseline; compare OEM targets.'],
@@ -147,7 +147,7 @@ function manifoldLab45(){current=-15;p38.active=false;p37.active=false;state36.p
 function gauge45(x,p,max,color){let a=(-135+270*p/max)*Math.PI/180;return '<g transform="translate('+x+' 85)"><circle r="65" fill="#f5fafb" stroke="'+color+'" stroke-width="5"/>'+Array.from({length:11},(_,i)=>{let t=(-135+27*i)*Math.PI/180;return '<path d="M'+(53*Math.sin(t))+' '+(-53*Math.cos(t))+' L'+(60*Math.sin(t))+' '+(-60*Math.cos(t))+'" stroke="#456"/>'}).join('')+'<path d="M0 0 L'+(48*Math.sin(a))+' '+(-48*Math.cos(a))+'" stroke="'+color+'" stroke-width="3"/><circle r="4" fill="#456"/><text y="35" text-anchor="middle" font-size="17" fill="#183044">'+p+' psi</text></g>'}
 function draw45(){let f=manifold45[case45];$('gauges45').innerHTML='<svg viewBox="0 0 340 180">'+gauge45(85,f[1],250,'#2475b5')+gauge45(255,f[2],600,'#b63b36')+'</svg><p>Low-side saturation: '+f[3]+'°F | High-side saturation: '+f[4]+'°F</p><p>Suction pipe: '+f[5]+'°F | Liquid pipe: '+f[6]+'°F</p>';$('diag45').textContent=f[7];$('result45').textContent='';$('sh45').value='';$('sc45').value=''}
 function check45(){let c=calc45(manifold45[case45]),a=$('sh45').valueAsNumber,b=$('sc45').valueAsNumber;$('result45').textContent=!Number.isFinite(a)||!Number.isFinite(b)?'Enter both readings.':a===c.sh&&b===c.sc?'Correct: SH '+c.sh+'°F; SC '+c.sc+'°F.':'Review: SH = suction pipe minus saturation; SC = saturation minus liquid pipe.'}
-document.querySelector('header h1').textContent='HVAC Training Academy • V4.5';nav();if(last===-15)manifoldLab45();
+document.querySelector('header h1').textContent='HVAC Training Academy • V4.5';nav();
 </script><script>
 const exam46Topics=['EPA Core','EPA Type I','EPA Type II','EPA Type III','EPA concepts'];
 let exam46=null,timer46=null;
@@ -179,7 +179,7 @@ const finishExam48=finish46;finish46=function(){if(!exam46)return;if(!exam46.rec
 const homeExam48=examHome46;examHome46=function(){homeExam48();if(!exam46)$('content').insertAdjacentHTML('beforeend','<button onclick="report48()">Examination history</button>')};
 const nav48=nav;nav=function(){nav48();$('nav').insertAdjacentHTML('beforeend','<button onclick="report48()">Competency report</button>')};
 function report48(){current=-17;p38.active=false;p37.active=false;state36.page=null;save38();save37();save36();nav();let n=records48.length,avg=n?Math.round(records48.reduce((a,r)=>a+r.score/r.total,0)*100/n):0;$('content').innerHTML='<h2>Competency report</h2><p>Lessons passed: '+done.length+'/'+lessons.length+'</p><p>Completed timed exams: '+n+'</p><p>Mean exam percentage: '+(n?avg+'%':'Not assessed')+'</p><p>Practice items mastered: '+questions38.filter(q=>p38.answers[q.id]?.passed).length+'/'+questions38.length+'</p><h3>Exam history</h3><div id="history48"></div><button onclick="window.print()">Print / save report as PDF</button>';let el=$('history48');records48.slice().reverse().forEach(r=>{let p=document.createElement('p');p.textContent=r.date+' • '+r.mode+' • '+r.score+'/'+r.total;el.append(p)});persist()}
-document.querySelector('header h1').textContent='HVAC Training Academy • V4.8';nav();if(last===-16)examHome46();if(last===-17)report48();
+document.querySelector('header h1').textContent='HVAC Training Academy • V4.8';nav();
 </script><script>
 keys40.push('hvacExam48','hvacExamHistory48');
 function validHistory49(a){return Array.isArray(a)&&a.length<=10000&&a.every(r=>r&&typeof r.date==='string'&&Number.isFinite(Date.parse(r.date))&&typeof r.mode==='string'&&r.mode.length<=100&&Number.isInteger(r.total)&&r.total>0&&Number.isInteger(r.score)&&r.score>=0&&r.score<=r.total)}
@@ -187,4 +187,9 @@ const baseValidate49=validate40;
 validate40=function(b){if(!b||!b.data)return baseValidate49(b);let d={...b.data},extra={};for(let k of ['hvacExam48','hvacExamHistory48','hvacCurrent']){if(!Object.prototype.hasOwnProperty.call(d,k))continue;let v=d[k];if(typeof v!=='string'||v.length>1000000)throw Error('Invalid '+k);let x=JSON.parse(v);if(k==='hvacExam48'&&x!==null&&!validExam48(x))throw Error('Invalid exam state');if(k==='hvacExamHistory48'&&!validHistory49(x))throw Error('Invalid exam history');if(k==='hvacCurrent'&&(!Number.isInteger(x)||x< -17||x>=lessons.length))throw Error('Invalid position');extra[k]=v;delete d[k]}let out=Object.keys(d).some(k=>keys40.includes(k))?baseValidate49({...b,data:d}):{};if(b.format!=='hvac-academy-backup'||b.version!==1||!Object.keys({...out,...extra}).length)throw Error('Unsupported or empty backup');return {...out,...extra}};
 const backup49=backup40;backup40=function(){saveExam48();backup49()};
 document.querySelector('header h1').textContent='HVAC Training Academy • V4.9';nav();
+</script><script>
+function route50(n,f){if(f.bank)return 'bank';if(f.equipment)return 'equipment';if(f.page==='circuit'||f.page==='calls')return f.page;return ({'-14':'wiring','-15':'manifold','-16':'timed','-17':'report'})[n]||resumeRoute43(n,f)}
+function boot50(){let f={bank:p38.active,equipment:p37.active,page:state36.page,lab:v35.last},route=route50(last,f),routes={wiring:wiring44,manifold:manifoldLab45,timed:examHome46,report:report48,bank:bank38,equipment:equipment37,circuit:circuit36,calls:calls36,lab,worksheet,sim,meter:meterLab,ref:refLab,exam:examLab,review:reviewLab,dashboard:dashboard40,epa:epaGuide41};if(routes[route])routes[route]();else show(Number.isInteger(last)&&last>=0&&last<lessons.length?last:0)}
+const css50=document.createElement('style');css50.textContent='@media(max-width:700px){button,select,input{min-height:44px;max-width:100%;box-sizing:border-box}article,nav{min-width:0;overflow-wrap:anywhere}svg{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}} @media print{nav,header button,button{display:none!important}article{box-shadow:none!important;width:100%!important}}';document.head.append(css50);
+document.querySelector('header h1').textContent='HVAC Training Academy • V5.0 beta';boot50();
 </script></html>
