@@ -37,7 +37,7 @@ jobs:
                   errors=[]
                   page.on("pageerror", lambda e: errors.append(str(e)))
                   page.goto("http://127.0.0.1:8765/index.html")
-                  assert page.evaluate("audit59().bank")==448
+                  assert page.evaluate("audit59().bank")==454
                   assert page.evaluate("audit59().unique && audit59().answers")
                   if os.environ["TEST_CASE"] == "navigation":
                       for route in ["meterLab","refLab","examLab","reviewLab","bank38","dashboard40","epaGuide41","wiring44","manifoldLab45","examHome46","report48","ptLab54","lab56","qa59"]:
