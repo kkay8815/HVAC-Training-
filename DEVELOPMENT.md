@@ -85,3 +85,6 @@ Reviewed selected EPA certification, apprenticeship, definitions and evacuation 
 
 ## V6.0 RC5
 Replaced 44 rounded pressure values using published R22 educational table, STULZ CeilAir manual R410A table and CoolProp-derived R407C table (links in app). 44 exact lookup and 40 midpoint interpolation assertions passed; syntax passed. Secondary references, not manufacturer certification of entire calculator. Earlier EPA review claims remain unconfirmed independently. Browser acceptance pending.
+
+## V6.0 RC6
+Adaptive review excludes answered items for the current session; restarting personalized revision clears the session exclusion without deleting answer history. Integrated mock DOM test confirmed wrong-answer exclusion, history retention and restart eligibility. Corrected RC5 provenance label: numerical interpolation tests do not independently verify source values; RC4/RC5 source review claims are not established by recorded test evidence. Real browser acceptance remains open.
