@@ -23,3 +23,9 @@
 - Seven equipment exercises: animated heating/cooling cycle, capacitor, defrost, compressor windings, static pressure, thermostat signals, saturation-temperature interpretation.
 - Local exercise selection and visit tracking; existing storage retained.
 - JavaScript syntax and scenario counts checked; no browser execution or deployment verification. Exercises are guided demonstrations, not independently scored assessments; saturation trainer does not simulate pressure gauges.
+
+## V3.8
+- Added 90 practice items (30 conceptual, 60 numerical variants), bringing total to 150 including existing 60.
+- Topic filters, answer explanations, mastery tracking, local resume and lesson-title search.
+- Executed question generator checks: 90 unique IDs, three distinct options per item, valid answer indices. All inline scripts syntax checked.
+- No official EPA regulatory validation or browser execution; remaining 48 lesson expansions and 350 question target outstanding.
