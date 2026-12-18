@@ -124,3 +124,6 @@ RC63 run 50240251216 passed all ten acceptance suites in Chromium and WebKit. RC
 
 ## V6.0 RC65
 RC64 run 50240789844 passed all ten acceptance suites in Chromium and WebKit. RC65 redesigns the visual system with a richer blue, teal and amber palette; gradient hero; elevated lesson and navigation cards; stronger control states; styled tables, forms and regulatory panels; sticky desktop navigation; reduced-motion support; responsive mobile polish; and a persistent accessible light/dark theme toggle. A new visual acceptance job verifies theme visibility, interaction, persistence and horizontal overflow in Chromium and WebKit. Regression result pending.
+
+## V6.0 RC66
+RC65 run 50241987948 passed all eleven acceptance suites in Chromium and WebKit. RC66 introduces a collapsed-first learning interface. Lesson guides, knowledge checks, simulators, exercises, reference panels and evidence blocks are organized as futuristic accordion cards that remain closed until selected. Course-navigation groups also default closed. Per-page Expand all and Collapse all controls support faster review. A twelfth acceptance job verifies default collapse, individual expansion, bulk controls and closed navigation groups. Regression result pending.
