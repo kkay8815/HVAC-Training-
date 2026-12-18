@@ -103,3 +103,6 @@ Run 50230827207 failed at browser dependency installation; application tests ski
 
 ## Browser smoke acceptance result
 Run 50230909040, job 154920430887, completed successfully. Chromium desktop and WebKit mobile viewport smoke tests passed for startup, 448 bank items, answer integrity and 14 route invocations without uncaught page errors. This is not full interaction, physical-device, deployed-site or technical accuracy acceptance.
+
+## RC11 functional acceptance
+Run 50231628537: navigation, lesson persistence, calculator and examination recovery jobs completed successfully in Chromium and WebKit. Adaptive and restore jobs still running at observation. Explicit Bash and isolated test cases replaced the earlier failing shared harness. Calculator checks internal table behavior only. Physical-device, deployment and independent technical accuracy acceptance remain open.
