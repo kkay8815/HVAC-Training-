@@ -29,3 +29,10 @@
 - Topic filters, answer explanations, mastery tracking, local resume and lesson-title search.
 - Executed question generator checks: 90 unique IDs, three distinct options per item, valid answer indices. All inline scripts syntax checked.
 - No official EPA regulatory validation or browser execution; remaining 48 lesson expansions and 350 question target outstanding.
+
+## V3.9
+- Added concise field application sections to lessons 13–60. Syntax and count checked.
+## V4.0
+- Consolidated dashboard, topic revision recommendations, full local storage backup and restore with confirmation.
+- All nine existing storage keys included. Validation tests: accepted valid lesson array; rejected null backup, out-of-range lesson and null history. Syntax checks passed.
+- Browser file download/import, nested progress validation, migration and deployment remain unverified. Manual transfer only; no cloud synchronization. No paid services.
