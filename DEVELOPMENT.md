@@ -11,3 +11,10 @@
 - Verify EPA regulatory material against current official sources before claiming comprehensive exam preparation.
 - Test browser reload, navigation, scoring, storage failure and mobile layout. Add backup import and cross-device sync only with approved infrastructure.
 - No paid services authorized.
+
+## V3.6
+- Expanded first 12 lessons with technical explanations, process diagrams and field exercises.
+- Added conceptual animated 24 VAC control circuit with demand and open safety simulation.
+- Added 34 three-stage cases, 40 total including original six; local case progress.
+- Syntax checks passed; resume marker navigation fix committed. Browser behavior and deployment remain unverified.
+- Remaining: deeper lessons 13–60, richer component diagrams, independent EPA question validation, expanded question bank, mobile and persistence testing.
