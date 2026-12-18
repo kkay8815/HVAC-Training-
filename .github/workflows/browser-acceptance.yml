@@ -163,9 +163,13 @@ jobs:
                       page.evaluate("localStorage.removeItem('hvacTheme65')")
                       page.reload()
                       assert page.locator("#theme65").is_visible()
+                      assert page.evaluate("getComputedStyle(document.body).color==='rgb(22, 44, 60)'")
+                      assert page.evaluate("getComputedStyle(document.querySelector('article')).backgroundColor==='rgb(255, 255, 255)'")
+                      assert page.evaluate("parseFloat(getComputedStyle(document.body).lineHeight)>=26")
                       page.locator("#theme65").click()
                       assert page.evaluate("document.documentElement.dataset.theme==='dark'")
                       assert page.locator("#theme65").get_attribute("aria-pressed")=="true"
+                      assert page.evaluate("getComputedStyle(document.querySelector('article')).color==='rgb(234, 244, 247)'")
                       page.reload()
                       assert page.evaluate("document.documentElement.dataset.theme==='dark'")
                       assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth")

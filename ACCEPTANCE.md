@@ -14,4 +14,4 @@ Run on desktop Chromium and iPhone Safari at the deployed Pages URL. Use a separ
 
 Record browser/version, URL, date, result and screenshots for failures. Mock DOM tests are not browser acceptance.
 
-Automated status: RC66.1 passed all twelve suites in Chromium and WebKit. RC67 adds a thirteenth suite for the mastery dashboard, collapsed topic cards, pictorial assets and full-screen illustration interaction; regression run pending.
+Automated status: RC67 run 50246115022 passed all thirteen suites in Chromium and WebKit. RC68 extends visual regression checks to light and dark text contrast, white learning surfaces and readable line spacing; regression run pending.

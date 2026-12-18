@@ -132,3 +132,6 @@ RC66 run 50243147691 passed ten of twelve suites, including the new accordion su
 
 ## V6.1 RC67
 RC66.1 passed all twelve Chromium and WebKit acceptance suites. RC67 introduces a Khan Academy-inspired course experience: deep-blue course header, mastery summary sidebar, clean white learning surface, collapsible course-topic cards and clear progress indicators. Four original pictorial guides illustrate the refrigeration cycle, contactor control path, airflow diagnosis, and heat-pump defrost. Matching lessons show a responsive illustration that opens into an accessible full-screen dialog. A thirteenth acceptance job verifies the course overview, default-collapsed topic groups, image loading and interactive image expansion. Regression result pending.
+
+## V6.2 RC68
+RC67 run 50246115022 passed all thirteen Chromium and WebKit acceptance suites. RC68 improves legibility and interaction fidelity across the academy: stronger text contrast, clearer type hierarchy, brighter content surfaces, simplified sidebar dividers, readable search controls, accessible amber focus rings, and distinct hover, selected, pressed and expanded states. Dark mode receives matching contrast corrections. Structural, syntax and browser regression results pending.
