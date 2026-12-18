@@ -73,3 +73,6 @@
 - V5.7: adaptive feedback and exam expiration guards.
 - V5.8: simulated storage write verification and rollback tests.
 - V5.9: practice backup validation, empty EPA pool guard and runtime diagnostics page. Four validator assertions and script syntax passed. Full browser, deployment, regulatory and refrigerant data acceptance remain open. Zero paid services.
+
+## V6.0 RC1–RC2
+Integrated execution of 27 script sections with mock DOM and storage confirmed 60 lessons, 440 bank questions, unique IDs, valid answer structure and 22 EPA pool items. RC2 adds a default meter selection guard. All 19 tested startup positions executed without exception; four legacy lab positions need resume-state checks (-4 through -7). Mock DOM is not browser acceptance. Actual deployment, mobile, regulatory and PT data verification remain open.
