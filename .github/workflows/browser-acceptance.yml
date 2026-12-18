@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [navigation, lesson, adaptive, calculator, exam, restore]
+        case: [navigation, lesson, adaptive, calculator, exam, restore, toc]
     env:
       TEST_CASE: ${{ matrix.case }}
     steps:
@@ -44,6 +44,20 @@ jobs:
                           page.evaluate(route+"()")
                           assert page.locator("#content").inner_text().strip()
                       print(engine.name, 'navigation passed', flush=True)
+                  if os.environ["TEST_CASE"] == "toc":
+                      if viewport["width"] < 700:
+                          page.locator("#menu21").click()
+                      assert page.locator("#nav details").count()==5
+                      page.locator("#nav details").nth(3).locator("summary").click()
+                      page.locator('#nav button[onclick="show(59)"]').click()
+                      assert page.evaluate("current")==59
+                      if viewport["width"] < 700:
+                          assert not page.locator("#nav").is_visible()
+                          page.locator("#menu21").click()
+                      page.locator("#find38").fill("refrigeration")
+                      assert page.locator('#nav button[onclick="show(1)"]').is_visible()
+                      page.locator('#nav button[onclick="show(1)"]').click()
+                      assert page.evaluate("current")==1
                   if os.environ["TEST_CASE"] == "lesson":
                       page.evaluate("show(0)")
                       page.evaluate("answer(lessons[0].quiz[2])")
