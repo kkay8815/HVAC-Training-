@@ -59,3 +59,6 @@
 - V4.8: local timed exam persistence and competency report.
 - V4.9: portable exam backups and history validation.
 - V5.0 beta: consolidated startup after all modules load, mobile touch target and text wrapping CSS, print CSS. Seven route assertions and syntax checks passed. Browser rendering, live deployment, migration and regulatory validation remain unverified. 114 practice items remain to reach 500. Zero paid services.
+
+## V5.1–V5.2 beta
+- Added 20 field diagnostic questions in V5.1 and 94 items in V5.2 (44 concepts and 50 calculation variants). Total 500 including 60 lesson quizzes. New item IDs, answer mappings, distinct options and script syntax checked. Existing storage keys retained. Browser, deployment and EPA regulatory validation remain outstanding. No paid services.
