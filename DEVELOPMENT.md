@@ -41,3 +41,7 @@
 - V4.1: 16 EPA practice items and reference links; comprehensive regulatory verification outstanding.
 - V4.2: 200 numerical variants across ten calculation families; 366 total practice items including lesson quizzes.
 - V4.3: deferred resume routing until all scripts load; nine route-selection tests and inline syntax checks passed. Dashboard and EPA reference now persist position. Full browser execution, storage migration and live deployment remain unverified. No paid services.
+
+## V4.4
+- Added conceptual single-pole heat pump wiring trainer, five fault cases and six simulated AC voltage test points.
+- Syntax checks and five scenario reading assertions passed. No real electrical measurements or browser tests performed. Simulator assumes defined load and return paths; not a manufacturer schematic. New trainer position uses existing storage; selected case is not persisted. No paid services.
