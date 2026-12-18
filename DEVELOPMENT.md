@@ -88,3 +88,6 @@ Replaced 44 rounded pressure values using published R22 educational table, STULZ
 
 ## V6.0 RC6
 Adaptive review excludes answered items for the current session; restarting personalized revision clears the session exclusion without deleting answer history. Integrated mock DOM test confirmed wrong-answer exclusion, history retention and restart eligibility. Corrected RC5 provenance label: numerical interpolation tests do not independently verify source values; RC4/RC5 source review claims are not established by recorded test evidence. Real browser acceptance remains open.
+
+## V6.0 RC7
+Actual EPA source review on 2026-12-18: https://www.epa.gov/section608/section-608-technician-certification-requirements ; https://www.epa.gov/section608/epas-refrigerant-management-program-questions-and-answers-section-608-certified ; https://www.epa.gov/section608/stationary-refrigeration-service-practice-requirements ; https://www.epa.gov/section608/recovering-recycling-and-reclaiming-refrigerants . Confirmed selected certification, apprentice, small appliance and evacuation requirements; added older equipment comparison and refined reclamation definition. Syntax passed. Comprehensive AIM, remaining curriculum, PT data and real browser testing remain open.
