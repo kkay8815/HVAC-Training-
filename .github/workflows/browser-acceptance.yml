@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [navigation, lesson, adaptive, calculator, exam, restore, toc, equipment, practical, regulatory, visual, accordion]
+        case: [navigation, lesson, adaptive, calculator, exam, restore, toc, equipment, practical, regulatory, visual, accordion, illustrations]
     env:
       TEST_CASE: ${{ matrix.case }}
     steps:
@@ -180,6 +180,20 @@ jobs:
                       page.locator("#collapse66").click()
                       assert page.locator("#content details.study66[open]").count()==0
                       assert page.locator("#nav details[open]").count()==0
+                  if os.environ["TEST_CASE"] == "illustrations":
+                      page.evaluate("courseHome67()")
+                      assert page.locator(".course-hero67").count()==1
+                      assert page.locator(".topic-card67").count()==4
+                      assert page.locator(".topic-card67[open]").count()==0
+                      assert page.locator(".mastery67").count()==1
+                      assert page.evaluate("document.querySelector('.course-hero67 img').complete && document.querySelector('.course-hero67 img').naturalWidth>0")
+                      page.locator(".topic-card67 summary").first.click()
+                      assert page.locator(".topic-card67[open]").count()==1
+                      page.evaluate("show(1)")
+                      assert page.locator(".concept67").count()==1
+                      assert page.evaluate("document.querySelector('.concept67 img').complete && document.querySelector('.concept67 img').naturalWidth>0")
+                      page.locator(".concept67").click()
+                      assert page.locator("#visualDialog67").evaluate("d=>d.open")
                   assert not errors, errors
                   browser.close()
           PY

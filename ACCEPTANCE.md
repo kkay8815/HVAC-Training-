@@ -14,4 +14,4 @@ Run on desktop Chromium and iPhone Safari at the deployed Pages URL. Use a separ
 
 Record browser/version, URL, date, result and screenshots for failures. Mock DOM tests are not browser acceptance.
 
-Automated status: RC65 run 50241987948 passed all eleven suites in Chromium and WebKit. RC66 adds collapsed-first accordions and a twelfth suite for individual and bulk expand/collapse behavior; regression run pending.
+Automated status: RC66.1 passed all twelve suites in Chromium and WebKit. RC67 adds a thirteenth suite for the mastery dashboard, collapsed topic cards, pictorial assets and full-screen illustration interaction; regression run pending.
