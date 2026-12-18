@@ -36,3 +36,8 @@
 - Consolidated dashboard, topic revision recommendations, full local storage backup and restore with confirmation.
 - All nine existing storage keys included. Validation tests: accepted valid lesson array; rejected null backup, out-of-range lesson and null history. Syntax checks passed.
 - Browser file download/import, nested progress validation, migration and deployment remain unverified. Manual transfer only; no cloud synchronization. No paid services.
+
+## V4.1–V4.3
+- V4.1: 16 EPA practice items and reference links; comprehensive regulatory verification outstanding.
+- V4.2: 200 numerical variants across ten calculation families; 366 total practice items including lesson quizzes.
+- V4.3: deferred resume routing until all scripts load; nine route-selection tests and inline syntax checks passed. Dashboard and EPA reference now persist position. Full browser execution, storage migration and live deployment remain unverified. No paid services.
