@@ -113,7 +113,7 @@ jobs:
                       assert "Contactor: open" in page.locator("#sysResult29").inner_text()
                   if os.environ["TEST_CASE"] == "practical":
                       page.evaluate("show(11)")
-                      assert page.locator("#caseSelect33 option").count()==8
+                      assert page.locator("#caseSelect33 option").count()==12
                       page.evaluate("pick30(0,0)")
                       page.reload()
                       page.evaluate("show(11)")
@@ -131,6 +131,11 @@ jobs:
                       page.evaluate("dashboard40()")
                       assert "1 recorded attempts" in page.locator("#content").inner_text()
                       assert page.evaluate("valid34(service34) && validHistory36RC(history36RC)")
+                  if os.environ["TEST_CASE"] == "equipment":
+                      for lesson, selector, option, result, expected in [(6,"comm47","2","comm47result","commissioning"),(7,"ecm46","2","ecm46result","static pressure"),(8,"inv45","3","inv45result","Overcurrent"),(10,"mit44","1","mit44result","mitigation airflow"),(10,"a2l43","0","a2l43result","drop-in")]:
+                          page.evaluate("show("+str(lesson)+")")
+                          page.locator("#"+selector).select_option(option)
+                          assert expected in page.locator("#"+result).inner_text()
                   assert not errors, errors
                   browser.close()
           PY
