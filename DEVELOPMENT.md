@@ -82,3 +82,6 @@ Legacy laboratory routes share current=-4 with hvacV35.last selecting -4 through
 
 ## V6.0 RC4
 Reviewed selected EPA certification, apprenticeship, definitions and evacuation requirements against https://www.epa.gov/section608/section-608-technician-certification-requirements and https://www.epa.gov/section608/stationary-refrigeration-service-practice-requirements and https://www.epa.gov/section608/epas-refrigerant-management-program-questions-and-answers-section-608-certified . Clarified equipment manufacture cutoff and apprentice scope. P-T data explicitly marked unverified and unsuitable for field use. Script syntax passed. Full regulatory, property data and browser acceptance remain open.
+
+## V6.0 RC5
+Replaced 44 rounded pressure values using published R22 educational table, STULZ CeilAir manual R410A table and CoolProp-derived R407C table (links in app). 44 exact lookup and 40 midpoint interpolation assertions passed; syntax passed. Secondary references, not manufacturer certification of entire calculator. Earlier EPA review claims remain unconfirmed independently. Browser acceptance pending.
