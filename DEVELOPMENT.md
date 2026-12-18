@@ -79,3 +79,6 @@ Integrated execution of 27 script sections with mock DOM and storage confirmed 6
 
 ## V6.0 RC3
 Legacy laboratory routes share current=-4 with hvacV35.last selecting -4 through -7. Added fallback for missing or invalid subroute. Five integrated mock DOM/storage startup tests passed, including preservation of two completed lesson IDs and notes. Actual browser acceptance and technical source verification remain outstanding.
+
+## V6.0 RC4
+Reviewed selected EPA certification, apprenticeship, definitions and evacuation requirements against https://www.epa.gov/section608/section-608-technician-certification-requirements and https://www.epa.gov/section608/stationary-refrigeration-service-practice-requirements and https://www.epa.gov/section608/epas-refrigerant-management-program-questions-and-answers-section-608-certified . Clarified equipment manufacture cutoff and apprentice scope. P-T data explicitly marked unverified and unsuitable for field use. Script syntax passed. Full regulatory, property data and browser acceptance remain open.
