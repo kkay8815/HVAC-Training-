@@ -94,3 +94,6 @@ Actual EPA source review on 2026-12-18: https://www.epa.gov/section608/section-6
 
 ## RC8
 Added eight AIM Act supplemental questions (508 total), separate from EPA timed pool. Reviewed EPA HFC FAQ and regulatory actions pages on December 18, 2026. Syntax passed. Browser and full regulatory acceptance pending.
+
+## RC9
+Retrieved Hudson Technologies pressure-temperature chart page 2 and Honeywell Genetron 407C pressure-based chart page 2 on 2026-12-18. Replaced mixed-source values with 44 Hudson chart entries at 20–120 F. 84 lookup/interpolation assertions and syntax passed. Training-only rounded data, not OEM charging guidance. Browser acceptance pending. Prior RC7/8 EPA retrieval claims are not independently established by this release.
