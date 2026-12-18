@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [navigation, lesson, adaptive, calculator, exam, restore, toc]
+        case: [navigation, lesson, adaptive, calculator, exam, restore, toc, equipment, practical]
     env:
       TEST_CASE: ${{ matrix.case }}
     steps:
@@ -98,6 +98,39 @@ jobs:
                           page.evaluate("()=>{restore40()}")
                       assert page.evaluate("done.includes(2)")
                       assert page.evaluate("localStorage.getItem('hvacNotes')")=="acceptance test"
+                  if os.environ["TEST_CASE"] == "equipment":
+                      page.evaluate("show(6)")
+                      page.locator("#ah28").select_option("aux")
+                      assert "AUX/W" in page.locator("#airResult28").inner_text()
+                      page.evaluate("show(9)")
+                      page.locator("#def26").select_option("1")
+                      assert "typically stopped" in page.locator("#defResult26").inner_text()
+                      page.locator("#rv27").select_option("cool")
+                      assert "discharge to outdoor coil" in page.locator("#rvResult27").inner_text()
+                      page.evaluate("show(11)")
+                      page.locator("#sys29").select_option("coil")
+                      assert "24 VAC" in page.locator("#sysResult29").inner_text()
+                      assert "Contactor: open" in page.locator("#sysResult29").inner_text()
+                  if os.environ["TEST_CASE"] == "practical":
+                      page.evaluate("show(11)")
+                      assert page.locator("#caseSelect33 option").count()==8
+                      page.evaluate("pick30(0,0)")
+                      page.reload()
+                      page.evaluate("show(11)")
+                      assert page.evaluate("picks30[0]===0")
+                      page.evaluate("for(let i=0;i<8;i++)pick30(i,0);grade30()")
+                      assert "8 / 8 correct" in page.locator("#score30").inner_text()
+                      page.locator("#caseSelect33").select_option("7")
+                      page.evaluate("answer33(0)")
+                      page.reload()
+                      page.evaluate("show(11)")
+                      assert page.evaluate("case33===7 && stage33===1")
+                      page.evaluate("answer33(0);answer33(1)")
+                      assert page.evaluate("history36RC.length===1 && history36RC[0].score===2")
+                      page.reload()
+                      page.evaluate("dashboard40()")
+                      assert "1 recorded attempts" in page.locator("#content").inner_text()
+                      assert page.evaluate("valid34(service34) && validHistory36RC(history36RC)")
                   assert not errors, errors
                   browser.close()
           PY
