@@ -112,3 +112,6 @@ RC11 run 50231628537: all six jobs passed in Chromium and WebKit. On Dec 18 2026
 
 ## V6.0 RC61
 Run 50238539046 passed nine of ten Chromium and WebKit acceptance jobs. The new regulatory suite passed. The timed-exam job exposed a startup-order regression: a saved mixed exam containing questions appended near the end of the document was validated before the full question bank existed and therefore was not restored after reload. RC61 performs a final saved-exam validation after all 470 bank questions load. The existing exam reload test remains the regression guard. Full workflow rerun pending.
+
+## V6.0 RC62
+RC61 run 50239265928 passed all ten acceptance suites in Chromium and WebKit. RC62 expands the multi-stage practical service-call examination from 12 to 20 cases by adding condensate safety, gas furnace lockout, excessive auxiliary heat, short cycling, low-voltage fuse, room humidity, ductless heating and breaker-trip scenarios. Each new case uses three evidence-led stages and avoids bypass or repeated-reset instructions. Structural, syntax and browser regression results pending.

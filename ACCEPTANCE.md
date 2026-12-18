@@ -14,4 +14,4 @@ Run on desktop Chromium and iPhone Safari at the deployed Pages URL. Use a separ
 
 Record browser/version, URL, date, result and screenshots for failures. Mock DOM tests are not browser acceptance.
 
-Automated status: run 50238539046 passed regulatory and eight other suites in Chromium and WebKit; timed-exam reload failed and led to the RC61 final-bank restore fix. Rerun pending.
+Automated status: RC61 run 50239265928 passed all ten suites in Chromium and WebKit. RC62 expands the practical examination to 20 cases; regression run pending.

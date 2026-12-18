@@ -113,7 +113,7 @@ jobs:
                       assert "Contactor: open" in page.locator("#sysResult29").inner_text()
                   if os.environ["TEST_CASE"] == "practical":
                       page.evaluate("show(11)")
-                      assert page.locator("#caseSelect33 option").count()==12
+                      assert page.locator("#caseSelect33 option").count()==20
                       page.evaluate("pick30(0,0)")
                       page.reload()
                       page.evaluate("show(11)")
