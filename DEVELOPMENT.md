@@ -67,3 +67,9 @@
 - V5.3 expanded selected EPA reference material; comprehensive regulatory verification outstanding.
 - V5.4 added rounded P–T reference and interpolation; independent source-data verification outstanding.
 - V5.5 added adaptive review using existing answer records, correct streaks and due dates. Ranking assertion and script syntax passed. Browser interaction and persistence testing remain outstanding. No paid services.
+
+## V5.6–V5.9 beta
+- V5.6: seven idealized voltage-drop cases.
+- V5.7: adaptive feedback and exam expiration guards.
+- V5.8: simulated storage write verification and rollback tests.
+- V5.9: practice backup validation, empty EPA pool guard and runtime diagnostics page. Four validator assertions and script syntax passed. Full browser, deployment, regulatory and refrigerant data acceptance remain open. Zero paid services.
