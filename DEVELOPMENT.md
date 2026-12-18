@@ -109,3 +109,6 @@ Run 50231628537: navigation, lesson persistence, calculator and examination reco
 
 ## RC15 verification
 RC11 run 50231628537: all six jobs passed in Chromium and WebKit. On Dec 18 2026 retrieved EPA service practice, HFC FAQ, leak repair, certification, reclamation and recordkeeping guidance. Selected requirements checked; not a full regulatory audit. Prior RC14 PT source verification not substantiated by retrieved source evidence; table remains illustrative. RC15 syntax passed; browser regression pending.
+
+## V6.0 RC61
+Run 50238539046 passed nine of ten Chromium and WebKit acceptance jobs. The new regulatory suite passed. The timed-exam job exposed a startup-order regression: a saved mixed exam containing questions appended near the end of the document was validated before the full question bank existed and therefore was not restored after reload. RC61 performs a final saved-exam validation after all 470 bank questions load. The existing exam reload test remains the regression guard. Full workflow rerun pending.

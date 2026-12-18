@@ -13,3 +13,5 @@ Run on desktop Chromium and iPhone Safari at the deployed Pages URL. Use a separ
 - [ ] Verify regulatory and PT values independently against primary sources before technical signoff.
 
 Record browser/version, URL, date, result and screenshots for failures. Mock DOM tests are not browser acceptance.
+
+Automated status: run 50238539046 passed regulatory and eight other suites in Chromium and WebKit; timed-exam reload failed and led to the RC61 final-bank restore fix. Rerun pending.
