@@ -135,3 +135,6 @@ RC66.1 passed all twelve Chromium and WebKit acceptance suites. RC67 introduces 
 
 ## V6.2 RC68
 RC67 run 50246115022 passed all thirteen Chromium and WebKit acceptance suites. RC68 improves legibility and interaction fidelity across the academy: stronger text contrast, clearer type hierarchy, brighter content surfaces, simplified sidebar dividers, readable search controls, accessible amber focus rings, and distinct hover, selected, pressed and expanded states. Dark mode receives matching contrast corrections. Structural, syntax and browser regression results pending.
+
+## V6.3 RC69
+RC68 runs 50248149780 and 50248427943 passed all thirteen Chromium and WebKit suites. RC69 provides a dedicated phone experience: a full-height course-menu drawer, 44–48 pixel touch targets, stacked header and dashboard controls, compact lesson spacing, responsive pictorial guides, horizontal table containment, safer long-title wrapping and mobile-sized dialogs. Mobile WebKit acceptance now verifies drawer position, viewport containment, tap-target sizes and horizontal-overflow prevention. Regression result pending.

@@ -173,6 +173,16 @@ jobs:
                       page.reload()
                       assert page.evaluate("document.documentElement.dataset.theme==='dark'")
                       assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth")
+                      if viewport["width"] < 700:
+                          assert page.locator("#menu21").evaluate("e=>e.getBoundingClientRect().height>=44")
+                          page.locator("#menu21").click()
+                          assert page.locator("#nav").is_visible()
+                          assert page.locator("#nav").evaluate("e=>getComputedStyle(e).position==='fixed'")
+                          assert page.locator("#nav").evaluate("e=>e.getBoundingClientRect().width<=document.documentElement.clientWidth")
+                          page.locator("#menu21").click()
+                          page.evaluate("show(1)")
+                          assert page.locator("#expand66").evaluate("e=>e.getBoundingClientRect().height>=44")
+                          assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth")
                   if os.environ["TEST_CASE"] == "accordion":
                       page.evaluate("show(1)")
                       page.wait_for_function("document.querySelectorAll('#content details.study66').length>=2")

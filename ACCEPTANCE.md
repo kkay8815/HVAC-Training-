@@ -14,4 +14,4 @@ Run on desktop Chromium and iPhone Safari at the deployed Pages URL. Use a separ
 
 Record browser/version, URL, date, result and screenshots for failures. Mock DOM tests are not browser acceptance.
 
-Automated status: RC67 run 50246115022 passed all thirteen suites in Chromium and WebKit. RC68 extends visual regression checks to light and dark text contrast, white learning surfaces and readable line spacing; regression run pending.
+Automated status: RC68 runs 50248149780 and 50248427943 passed all thirteen suites in Chromium and WebKit. RC69 adds mobile WebKit checks for the fixed course drawer, 44-pixel minimum tap targets, viewport containment and horizontal-overflow prevention; regression run pending.
