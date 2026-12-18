@@ -106,3 +106,6 @@ Run 50230909040, job 154920430887, completed successfully. Chromium desktop and 
 
 ## RC11 functional acceptance
 Run 50231628537: navigation, lesson persistence, calculator and examination recovery jobs completed successfully in Chromium and WebKit. Adaptive and restore jobs still running at observation. Explicit Bash and isolated test cases replaced the earlier failing shared harness. Calculator checks internal table behavior only. Physical-device, deployment and independent technical accuracy acceptance remain open.
+
+## RC15 verification
+RC11 run 50231628537: all six jobs passed in Chromium and WebKit. On Dec 18 2026 retrieved EPA service practice, HFC FAQ, leak repair, certification, reclamation and recordkeeping guidance. Selected requirements checked; not a full regulatory audit. Prior RC14 PT source verification not substantiated by retrieved source evidence; table remains illustrative. RC15 syntax passed; browser regression pending.
