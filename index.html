@@ -235,5 +235,9 @@ const oldPick57=pick38;pick38=function(i){if(p38.topic!=='Adaptive review')retur
 const oldMove57=move38;move38=function(n){if(p38.topic==='Adaptive review'){p38.index=0;render38()}else oldMove57(n)};
 const oldHome57=examHome46;examHome46=function(){oldHome57();persist()};
 const oldAnswer57=answer46;answer46=function(i){if(!exam46||exam46.finished)return;if(Date.now()>=exam46.end){finish46();return}oldAnswer57(i)};
-document.querySelector('header h1').textContent='HVAC Training Academy • V5.7 beta';if(last===-19)lab56();else if(last===-18)ptLab54();else boot50();
+document.querySelector('header h1').textContent='HVAC Training Academy • V5.7 beta';
+</script><script>
+function apply58(store,data){let old={};for(let k of Object.keys(data))old[k]=store.getItem(k);try{for(let k of Object.keys(data))store.setItem(k,data[k]);for(let k of Object.keys(data))if(store.getItem(k)!==data[k])throw Error('Storage verification failed')}catch(e){let failed=false;for(let k of Object.keys(old)){try{if(old[k]===null)store.removeItem(k);else store.setItem(k,old[k])}catch(x){failed=true}}if(failed)throw Error('Restore and rollback failed; retain your exported backup');throw e}}
+restore40=async function(){let el=$('backupFile40'),msg=$('backupStatus40');try{if(!el.files.length)throw Error('Select a backup file first');if(el.files[0].size>5000000)throw Error('Backup too large');let data=validate40(JSON.parse(await el.files[0].text()));if(!confirm('Restore the included progress records? Export your current progress first. Records absent from the backup are retained.'))return;apply58(localStorage,data);location.reload()}catch(e){msg.textContent='Restore failed: '+e.message}};
+document.querySelector('header h1').textContent='HVAC Training Academy • V5.8 beta';if(last===-19)lab56();else if(last===-18)ptLab54();else boot50();
 </script></html>
