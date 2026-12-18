@@ -213,7 +213,7 @@ const nav54=nav;nav=function(){nav54();$('nav').insertAdjacentHTML('beforeend','
 document.querySelector('header h1').textContent='HVAC Training Academy • V5.4 beta';
 </script><script>
 function rank55(pool,answers,now){return pool.map(q=>{let a=answers[q.id],due=a?.due||0;return {q,priority:!a?2:a.last!==q.correct?4:due<=now?3:0}}).filter(x=>x.priority>0).sort((a,b)=>b.priority-a.priority||a.q.id.localeCompare(b.q.id)).map(x=>x.q)}
-const pick55=pick38;pick38=function(i){let q=pool38()[p38.index];if(!q)return;pick55(i);let a=p38.answers[q.id];a.streak=i===q.correct?(a.streak||0)+1:0;a.due=Date.now()+(i===q.correct?Math.min(30,2**Math.min(a.streak-1,5)):0)*86400000;save38()};
+const pick55=pick38;pick38=function(i){let q=pool38()[p38.index];if(!q)return;pick55(i);let a=p38.answers[q.id];a.streak=i===q.correct?(a.streak||0)+1:0;a.due=Date.now()+(i===q.correct?Math.min(30,2**Math.min(a.streak-1,5)):0)*86400000;save38();if(p38.topic==='Adaptive review'){p38.index=-1;let buttons=$('question38').querySelectorAll('button.choice');buttons.forEach(b=>b.disabled=true);let prev=$('question38').querySelector('button[onclick="move38(-1)"]');if(prev)prev.disabled=true}};
 const pool55=pool38;pool38=function(){return p38.topic==='Adaptive review'?rank55(questions38,p38.answers,Date.now()):pool55()};
 const render55=render38;render38=function(){if(!pool38().length){$('question38').textContent='No review items due. Return tomorrow or select another topic.';save38();return}render55()};
 const bank55=bank38;bank38=function(){bank55();let el=$('topic38');if(el){let opt=document.createElement('option');opt.textContent='Adaptive review';el.append(opt);el.value=p38.topic}};
