@@ -18,3 +18,8 @@
 - Added 34 three-stage cases, 40 total including original six; local case progress.
 - Syntax checks passed; resume marker navigation fix committed. Browser behavior and deployment remain unverified.
 - Remaining: deeper lessons 13–60, richer component diagrams, independent EPA question validation, expanded question bank, mobile and persistence testing.
+
+## V3.7
+- Seven equipment exercises: animated heating/cooling cycle, capacitor, defrost, compressor windings, static pressure, thermostat signals, saturation-temperature interpretation.
+- Local exercise selection and visit tracking; existing storage retained.
+- JavaScript syntax and scenario counts checked; no browser execution or deployment verification. Exercises are guided demonstrations, not independently scored assessments; saturation trainer does not simulate pressure gauges.
