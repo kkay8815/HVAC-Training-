@@ -97,3 +97,6 @@ Added eight AIM Act supplemental questions (508 total), separate from EPA timed 
 
 ## RC9
 Retrieved Hudson Technologies pressure-temperature chart page 2 and Honeywell Genetron 407C pressure-based chart page 2 on 2026-12-18. Replaced mixed-source values with 44 Hudson chart entries at 20–120 F. 84 lookup/interpolation assertions and syntax passed. Training-only rounded data, not OEM charging guidance. Browser acceptance pending. Prior RC7/8 EPA retrieval claims are not independently established by this release.
+
+## Browser acceptance infrastructure
+Run 50230827207 failed at browser dependency installation; application tests skipped. Workflow updated in 11436fdc0c01956ab55a84a834ce910b59d0ab39 to use matching preinstalled Playwright container. Run 50230909040 observed in progress at container initialization. No browser acceptance result yet. Technical source verification remains open.
