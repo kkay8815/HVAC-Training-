@@ -91,3 +91,6 @@ Adaptive review excludes answered items for the current session; restarting pers
 
 ## V6.0 RC7
 Actual EPA source review on 2026-12-18: https://www.epa.gov/section608/section-608-technician-certification-requirements ; https://www.epa.gov/section608/epas-refrigerant-management-program-questions-and-answers-section-608-certified ; https://www.epa.gov/section608/stationary-refrigeration-service-practice-requirements ; https://www.epa.gov/section608/recovering-recycling-and-reclaiming-refrigerants . Confirmed selected certification, apprentice, small appliance and evacuation requirements; added older equipment comparison and refined reclamation definition. Syntax passed. Comprehensive AIM, remaining curriculum, PT data and real browser testing remain open.
+
+## RC8
+Added eight AIM Act supplemental questions (508 total), separate from EPA timed pool. Reviewed EPA HFC FAQ and regulatory actions pages on December 18, 2026. Syntax passed. Browser and full regulatory acceptance pending.
