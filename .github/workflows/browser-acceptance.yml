@@ -113,10 +113,10 @@ jobs:
                       assert "Contactor: open" in page.locator("#sysResult29").inner_text()
                   if os.environ["TEST_CASE"] == "practical":
                       page.evaluate("show(11)")
-                      assert page.locator("#caseSelect33 option").count()==30
-                      assert page.locator("#caseSelect33 option").last.inner_text()=="Compressor discharge temperature high"
-                      page.locator("#caseSelect33").select_option("29")
-                      assert page.evaluate("case33===29")
+                      assert page.locator("#caseSelect33 option").count()==40
+                      assert page.locator("#caseSelect33 option").last.inner_text()=="Heat pump trips low-pressure protection in heating"
+                      page.locator("#caseSelect33").select_option("39")
+                      assert page.evaluate("case33===39")
                       page.evaluate("pick30(0,0)")
                       page.reload()
                       page.evaluate("show(11)")

@@ -14,4 +14,4 @@ Run on desktop Chromium and iPhone Safari at the deployed Pages URL. Use a separ
 
 Record browser/version, URL, date, result and screenshots for failures. Mock DOM tests are not browser acceptance.
 
-Automated status: RC62 run 50239764187 passed all ten suites in Chromium and WebKit. RC63 expands the practical examination to 30 cases and adds a last-case selection check; regression run pending.
+Automated status: RC63 run 50240251216 passed all ten suites in Chromium and WebKit. RC64 reaches 40 practical cases and moves the last-case selection check to case 40; regression run pending.

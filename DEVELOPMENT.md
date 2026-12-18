@@ -118,3 +118,6 @@ RC61 run 50239265928 passed all ten acceptance suites in Chromium and WebKit. RC
 
 ## V6.0 RC63
 RC62 run 50239764187 passed all ten acceptance suites in Chromium and WebKit. RC63 expands the practical examination from 20 to 30 cases with evaporator freeze, silent compressor, contactor chatter, electric heat, intermittent thermostat power, economizer, water-source heat pump, fan off-delay, piping vibration and high discharge-temperature scenarios. Acceptance now verifies the thirtieth case by title and selection in addition to the total count. Structural, syntax and browser regression results pending.
+
+## V6.0 RC64
+RC63 run 50240251216 passed all ten acceptance suites in Chromium and WebKit. RC64 reaches the 40-case practical service-call milestone with furnace draft and limit, hydronic zone, three-phase rooftop, dual-fuel, ductless drain, high-head-pressure, insulation, zoning-static and heat-pump low-pressure scenarios. Acceptance verifies the fortieth case by title and selection. Structural, syntax and browser regression results pending.
