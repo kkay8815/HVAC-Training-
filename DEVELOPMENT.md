@@ -62,3 +62,8 @@
 
 ## V5.1–V5.2 beta
 - Added 20 field diagnostic questions in V5.1 and 94 items in V5.2 (44 concepts and 50 calculation variants). Total 500 including 60 lesson quizzes. New item IDs, answer mappings, distinct options and script syntax checked. Existing storage keys retained. Browser, deployment and EPA regulatory validation remain outstanding. No paid services.
+
+## V5.3–V5.5 beta
+- V5.3 expanded selected EPA reference material; comprehensive regulatory verification outstanding.
+- V5.4 added rounded P–T reference and interpolation; independent source-data verification outstanding.
+- V5.5 added adaptive review using existing answer records, correct streaks and due dates. Ranking assertion and script syntax passed. Browser interaction and persistence testing remain outstanding. No paid services.
