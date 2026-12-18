@@ -184,7 +184,7 @@ document.querySelector('header h1').textContent='HVAC Training Academy • V4.8'
 keys40.push('hvacExam48','hvacExamHistory48');
 function validHistory49(a){return Array.isArray(a)&&a.length<=10000&&a.every(r=>r&&typeof r.date==='string'&&Number.isFinite(Date.parse(r.date))&&typeof r.mode==='string'&&r.mode.length<=100&&Number.isInteger(r.total)&&r.total>0&&Number.isInteger(r.score)&&r.score>=0&&r.score<=r.total)}
 const baseValidate49=validate40;
-validate40=function(b){if(!b||!b.data)return baseValidate49(b);let d={...b.data},extra={};for(let k of ['hvacExam48','hvacExamHistory48','hvacCurrent']){if(!Object.prototype.hasOwnProperty.call(d,k))continue;let v=d[k];if(typeof v!=='string'||v.length>1000000)throw Error('Invalid '+k);let x=JSON.parse(v);if(k==='hvacExam48'&&x!==null&&!validExam48(x))throw Error('Invalid exam state');if(k==='hvacExamHistory48'&&!validHistory49(x))throw Error('Invalid exam history');if(k==='hvacCurrent'&&(!Number.isInteger(x)||x< -20||x>=lessons.length))throw Error('Invalid position');extra[k]=v;delete d[k]}let out=Object.keys(d).some(k=>keys40.includes(k))?baseValidate49({...b,data:d}):{};if(b.format!=='hvac-academy-backup'||b.version!==1||!Object.keys({...out,...extra}).length)throw Error('Unsupported or empty backup');return {...out,...extra}};
+validate40=function(b){if(!b||!b.data)return baseValidate49(b);let d={...b.data},extra={};for(let k of ['hvacExam48','hvacExamHistory48','hvacCurrent']){if(!Object.prototype.hasOwnProperty.call(d,k))continue;let v=d[k];if(typeof v!=='string'||v.length>1000000)throw Error('Invalid '+k);let x=JSON.parse(v);if(k==='hvacExam48'&&x!==null&&!validExam48(x))throw Error('Invalid exam state');if(k==='hvacExamHistory48'&&!validHistory49(x))throw Error('Invalid exam history');if(k==='hvacCurrent'&&(!Number.isInteger(x)||x< -21||x>=lessons.length))throw Error('Invalid position');extra[k]=v;delete d[k]}let out=Object.keys(d).some(k=>keys40.includes(k))?baseValidate49({...b,data:d}):{};if(b.format!=='hvac-academy-backup'||b.version!==1||!Object.keys({...out,...extra}).length)throw Error('Unsupported or empty backup');return {...out,...extra}};
 const backup49=backup40;backup40=function(){saveExam48();backup49()};
 document.querySelector('header h1').textContent='HVAC Training Academy • V4.9';nav();
 </script><script>
@@ -378,7 +378,79 @@ const imageStyle71=document.createElement('style');imageStyle71.textContent=`
 `;document.head.append(imageStyle71);
 document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.closest('.concept67'))return;const button=img.closest('.concept67');button.classList.add('image-failed71');img.classList.add('image-failed71');button.querySelector('span').textContent='Illustration could not load. Tap to open full image.'},true);
 
+
+/* RC72: evidence-based mystery fault laboratory. All measurements are simulated, not field specifications. */
+const mysteryCases72=[
+{title:'Outdoor unit is silent',symptom:'The indoor blower runs during a cooling call, but the outdoor compressor and fan do not start.',image:'contactor-control-circuit',alt:'Illustration of contactor and control path',tests:[['Control demand','26.9 VAC across the connected contactor coil in the simulation.'],['Contactor observation','The armature does not pull in.'],['Isolated coil inspection','With every supply isolated and zero energy verified in the simulation, the disconnected coil reads OL.']],choices:['Refrigerant undercharge','Open contactor coil','Restricted return airflow'],correct:1,why:'Rated control voltage, no movement, and an open isolated coil point to an open coil. A charge or airflow diagnosis does not explain the coil reading.',next:'A qualified technician confirms the equipment-specific coil and replacement rating, then verifies safe operation.',lesson:5},
+{title:'Outdoor fan struggles to start',symptom:'Cooling is requested. The outdoor fan hums rather than reaching normal speed. The simulated unit uses a conventional PSC fan motor.',image:'contactor-control-circuit',alt:'Illustrated outdoor equipment control path',tests:[['Component label','The simulated fan run capacitor is marked 5 µF ±6%.'],['Isolated capacitor measurement','After simulated safe isolation and discharge, the capacitor measures 2.8 µF.'],['Mechanical inspection','With energy isolated, the fan shaft turns freely.']],choices:['Failed thermostat','Blocked evaporator','Run capacitor outside marked tolerance'],correct:2,why:'2.8 µF is below the marked range of 4.7–5.3 µF. The isolated mechanical observation makes a seized shaft less likely.',next:'Confirm the capacitor rating and test the motor and circuit according to the equipment documentation; verify stable fan operation.',lesson:8},
+{title:'Weak airflow throughout the house',symptom:'The blower runs and several rooms have weak supply airflow.',image:'airflow-diagnostics',alt:'Normal versus restricted airflow diagram',tests:[['Filter inspection','The return filter is heavily loaded with debris.'],['Airflow evidence','The simulation reports low measured airflow and excessive pressure drop across the filter.'],['Recheck after correcting restriction','Airflow returns to the simulated equipment target without changing refrigerant charge.']],choices:['Restricted return filter','Failed compressor winding','Refrigerant overcharge'],correct:0,why:'The abnormal pressure drop and recovery after correcting the filter restriction isolate the airflow issue. Temperature split alone would not prove it.',next:'Check filter specifications, blower settings and duct restrictions, then verify measured airflow against the manufacturer data.',lesson:7},
+{title:'Cooling deteriorates on a hot day',symptom:'The compressor operates but the system loses cooling capacity.',image:'refrigeration-cycle',alt:'Residential refrigeration cycle',tests:[['Outdoor coil observation','Debris covers a substantial portion of the outdoor heat exchanger.'],['Outdoor fan observation','The fan operates in the expected direction and speed in this simulation.'],['Heat rejection evidence','The simulated condensing temperature is elevated for the outdoor conditions; it returns toward the expected range after the obstruction is corrected.']],choices:['Open thermostat circuit','Condenser heat rejection restricted','Compressor contactor open'],correct:1,why:'The compressor already runs. The obstructed coil and recovery of condensing conditions after correction support restricted condenser heat rejection.',next:'A qualified technician confirms coil condition and airflow and compares operating measurements with the equipment documentation.',lesson:1},
+{title:'Outdoor unit develops heavy ice',symptom:'During heating, the outdoor heat exchanger stays heavily iced and heating performance declines.',image:'heat-pump-defrost',alt:'Heat pump heating and defrost diagram',tests:[['Operating history','Ice persists across multiple heating cycles in this simulated case.'],['Sensor comparison','The outdoor coil temperature sensor reading disagrees with the manufacturer chart for the measured temperature.'],['Isolated harness check','The simulated sensor wiring and connector pass inspection; the sensor itself still reads outside specification.']],choices:['Normal brief frost only','Indoor filter proven clean by temperature split','Out-of-spec outdoor coil sensor'],correct:2,why:'Persistent ice warrants investigation, and the verified sensor discrepancy with an intact harness supports a sensor fault. Ice alone does not establish a control board failure.',next:'Follow the manufacturer diagnostic process and verify a normal defrost initiation and termination after any confirmed repair.',lesson:9}
+];
+const stateKey72='hvacMystery72';
+function validMystery72(v){
+  return !!v&&typeof v==='object'&&Number.isInteger(v.selected)&&v.selected>=0&&v.selected<mysteryCases72.length&&v.results&&typeof v.results==='object'&&!Array.isArray(v.results)&&Object.entries(v.results).every(([k,r])=>/^\d+$/.test(k)&&Number(k)<mysteryCases72.length&&r&&Number.isInteger(r.attempts)&&r.attempts>0&&r.attempts<100000&&typeof r.passed==='boolean'&&typeof r.firstCorrect==='boolean'&&(!r.firstCorrect||r.passed));
+}
+let mystery72={selected:0,results:{}};
+try{const x=JSON.parse(localStorage.getItem(stateKey72)||'null');if(validMystery72(x))mystery72=x}catch(e){}
+keys40.push(stateKey72);
+const beforeValidate72=validate40;validate40=function(b){const out=beforeValidate72(b);if(Object.prototype.hasOwnProperty.call(out,stateKey72)&&!validMystery72(JSON.parse(out[stateKey72])))throw Error('Invalid mystery lab progress');return out};
+function saveMystery72(){try{localStorage.setItem(stateKey72,JSON.stringify(mystery72))}catch(e){}}
+function masteryMystery72(){return mysteryCases72.filter((c,i)=>mystery72.results[i]?.passed).length}
+let revealed72=new Set(),solved72=false;
+const cssMystery72=document.createElement('style');cssMystery72.textContent=`
+.mystery72,.mystery72 #body72{display:grid;gap:14px}
+.mystery72 section{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:16px}
+.mystery72 .case-top72{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:start;gap:18px}
+.mystery72 h3{margin:0 0 8px}
+.mystery72 select{width:100%;min-height:46px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px}
+.mystery72 .case-art72{width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#eef5fa}
+.mystery72 .readings72{display:grid;gap:10px}
+.mystery72 .reading72{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2)}
+.mystery72 .reading72 strong{align-self:center}
+.mystery72 .reading72 p{grid-column:1/-1;margin:4px 0 0}
+.mystery72 .reading72 button{min-width:100px;margin:0;text-align:center}
+.mystery72 .answer72{display:block;width:100%;padding:12px;min-height:48px}
+.mystery72 button:disabled{opacity:.65;cursor:default;transform:none;box-shadow:none}
+.mystery72 .feedback72{padding:12px;border-radius:9px;background:var(--surface-2);border-left:4px solid var(--teal);margin-top:10px}
+.mystery72 .actions72{display:flex;flex-wrap:wrap;gap:8px}
+.mystery72 .actions72 button{flex:1;min-width:135px;text-align:center}
+.mystery72 .case-status72{font-weight:700;color:var(--teal)}
+@media(max-width:700px){.mystery72 .case-top72{grid-template-columns:1fr}.mystery72 section{padding:12px}.mystery72 .reading72{grid-template-columns:minmax(0,1fr) auto}.mystery72 .reading72 button{min-width:76px}.mystery72 .actions72 button{min-width:100px}}
+`;document.head.append(cssMystery72);
+function mysteryLab72(){
+  current=-21;p38.active=false;p37.active=false;state36.page=null;save38();save37();save36();
+  nav();revealed72=new Set();solved72=false;
+  $('content').innerHTML='<h2>Mystery fault laboratory</h2><p>Investigate a simulated service call. Gather all three pieces of evidence, identify the most likely fault, and review the reasoning. No live testing or refrigerant work is required.</p><div class="mystery72"><section><h3>Case selection</h3><p class="case-status72" id="mastery72"></p><label for="case72">Choose a service call</label><select id="case72" onchange="selectMystery72()"></select></section><div id="body72"></div></div>';
+  renderMysterySelection72();renderMystery72();persist();
+}
+function renderMysterySelection72(){const select=$('case72');if(!select)return;select.innerHTML=mysteryCases72.map((c,i)=>'<option value="'+i+'">'+c.title+(mystery72.results[i]?.passed?' • Passed':'')+'</option>').join('');select.value=mystery72.selected;$('mastery72').textContent=masteryMystery72()+' of '+mysteryCases72.length+' faults mastered'}
+function selectMystery72(){const i=Number($('case72').value);if(!Number.isInteger(i)||i<0||i>=mysteryCases72.length)return;mystery72.selected=i;revealed72=new Set();solved72=false;saveMystery72();renderMystery72()}
+function renderMystery72(){
+  const c=mysteryCases72[mystery72.selected];
+  $('body72').innerHTML='<section class="case-top72"><div><h3>Customer complaint</h3><p>'+c.symptom+'</p><p><small>Illustration is a reference, not diagnostic evidence.</small></p></div><button class="concept67" type="button" onclick="openVisual67(\'assets/'+c.image+'.png?v=71\',\''+c.alt+'\')"><img class="case-art72" src="assets/'+c.image+'.png?v=71" alt="'+c.alt+'"><span>Enlarge reference</span></button></section><section><h3>Collect evidence</h3><p id="evidenceCount72" aria-live="polite">0 of 3 readings collected</p><div class="readings72">'+c.tests.map((t,i)=>'<div class="reading72"><strong>'+t[0]+'</strong><button type="button" id="test72-'+i+'" onclick="revealMystery72('+i+')">Inspect</button><p id="reading72-'+i+'" hidden></p></div>').join('')+'</div></section><section><h3>What is the most likely fault?</h3><p id="hint72">Collect all three readings to unlock the diagnosis.</p>'+c.choices.map((a,i)=>'<button type="button" class="answer72" id="answer72-'+i+'" disabled onclick="answerMystery72('+i+')">'+a+'</button>').join('')+'<div id="result72" class="feedback72" role="status" hidden></div><div class="actions72"><button type="button" onclick="show('+c.lesson+')">Review related lesson</button><button type="button" onclick="restartMystery72()">Retry this case</button><button type="button" onclick="nextMystery72()">Next case</button></div></section>';
+}
+function revealMystery72(i){
+  const c=mysteryCases72[mystery72.selected];if(!Number.isInteger(i)||i<0||i>=c.tests.length||revealed72.has(i))return;
+  revealed72.add(i);const reading=$('reading72-'+i);reading.textContent=c.tests[i][1];reading.hidden=false;const btn=$('test72-'+i);btn.disabled=true;btn.textContent='Read ✓';
+  $('evidenceCount72').textContent=revealed72.size+' of '+c.tests.length+' readings collected';
+  if(revealed72.size===c.tests.length){$('hint72').textContent='Use the readings to select your diagnosis.';c.choices.forEach((_,j)=>$('answer72-'+j).disabled=false)}
+}
+function answerMystery72(i){
+  const c=mysteryCases72[mystery72.selected];if(solved72||revealed72.size!==c.tests.length||!Number.isInteger(i)||i<0||i>=c.choices.length)return;
+  const ok=i===c.correct,old=mystery72.results[mystery72.selected],r={attempts:Math.min((old?.attempts||0)+1,99999),passed:!!old?.passed||ok,firstCorrect:old?old.firstCorrect:ok};
+  mystery72.results[mystery72.selected]=r;saveMystery72();renderMysterySelection72();
+  const result=$('result72');result.hidden=false;
+  if(ok){solved72=true;c.choices.forEach((_,j)=>$('answer72-'+j).disabled=true);result.innerHTML='<strong>Correct diagnosis.</strong><p>'+c.why+'</p><strong>Verification:</strong> '+c.next}
+  else result.textContent='Not supported by the collected evidence. Reconsider the readings and choose another diagnosis.';
+}
+function restartMystery72(){revealed72=new Set();solved72=false;renderMystery72();$('body72').querySelector('h3').scrollIntoView({block:'start'})}
+function nextMystery72(){const next=(mystery72.selected+1)%mysteryCases72.length;$('case72').value=next;selectMystery72();$('case72').focus({preventScroll:true})}
+const navMystery72=nav;nav=function(){navMystery72();const n=$('nav'),group=[...n.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent.includes('Labs, exams and learning tools'));const button=document.createElement('button');button.type='button';button.textContent='Mystery fault laboratory';button.setAttribute('onclick','mysteryLab72()');if(current===-21)button.classList.add('active');(group||n).append(button);if(group){const summary=group.querySelector('summary');summary.textContent='Labs, exams and learning tools ('+group.querySelectorAll('button').length+')'}};
+const homeMystery72=courseHome67;courseHome67=function(){homeMystery72();const b=document.createElement('button');b.type='button';b.textContent='Practice mystery faults';b.onclick=mysteryLab72;$('content').querySelector('.course-hero67>div').append(b)};
+const dashboardMystery72=dashboard40;dashboard40=function(){dashboardMystery72();const h=$('content').querySelector('h2');h.insertAdjacentHTML('afterend','<section class="panel"><h3>Mystery fault practice</h3><p>'+masteryMystery72()+' / '+mysteryCases72.length+' mastered · '+Object.values(mystery72.results).reduce((sum,x)=>sum+x.attempts,0)+' diagnostic attempts</p><button type="button" onclick="mysteryLab72()">Open mystery fault laboratory</button></section>')};
+
 // Validate a persisted exam only after the complete question bank has loaded.
 try{const savedExamRC61=JSON.parse(localStorage.getItem('hvacExam48')||'null');if(validExam48(savedExamRC61))exam46=savedExamRC61}catch(e){}
-document.querySelector('header h1').textContent='HVAC Training Academy • V6.3 RC71';if(last===-20)qa59();else if(last===-19)lab56();else if(last===-18)ptLab54();else boot50();visualFor67(current);organize66();
+document.querySelector('header h1').textContent='HVAC Training Academy • V6.3 RC72';if(last===-21)mysteryLab72();else if(last===-20)qa59();else if(last===-19)lab56();else if(last===-18)ptLab54();else boot50();visualFor67(current);organize66();
 </script></html>
