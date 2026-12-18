@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [navigation, lesson, adaptive, calculator, exam, restore, toc, equipment, practical, regulatory]
+        case: [navigation, lesson, adaptive, calculator, exam, restore, toc, equipment, practical, regulatory, visual]
     env:
       TEST_CASE: ${{ matrix.case }}
     steps:
@@ -150,6 +150,16 @@ jobs:
                       assert page.evaluate("questions38.filter(q=>q.id.startsWith('cert58-')).length===8")
                       page.reload()
                       assert page.locator("#content details").count() >= 1
+                  if os.environ["TEST_CASE"] == "visual":
+                      page.evaluate("localStorage.removeItem('hvacTheme65')")
+                      page.reload()
+                      assert page.locator("#theme65").is_visible()
+                      page.locator("#theme65").click()
+                      assert page.evaluate("document.documentElement.dataset.theme==='dark'")
+                      assert page.locator("#theme65").get_attribute("aria-pressed")=="true"
+                      page.reload()
+                      assert page.evaluate("document.documentElement.dataset.theme==='dark'")
+                      assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth")
                   assert not errors, errors
                   browser.close()
           PY

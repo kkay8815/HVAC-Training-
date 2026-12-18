@@ -14,4 +14,4 @@ Run on desktop Chromium and iPhone Safari at the deployed Pages URL. Use a separ
 
 Record browser/version, URL, date, result and screenshots for failures. Mock DOM tests are not browser acceptance.
 
-Automated status: RC63 run 50240251216 passed all ten suites in Chromium and WebKit. RC64 reaches 40 practical cases and moves the last-case selection check to case 40; regression run pending.
+Automated status: RC64 run 50240789844 passed all ten suites in Chromium and WebKit. RC65 adds a visual-interaction suite for theme persistence and responsive overflow, bringing the matrix to eleven jobs; regression run pending.

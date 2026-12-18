@@ -121,3 +121,6 @@ RC62 run 50239764187 passed all ten acceptance suites in Chromium and WebKit. RC
 
 ## V6.0 RC64
 RC63 run 50240251216 passed all ten acceptance suites in Chromium and WebKit. RC64 reaches the 40-case practical service-call milestone with furnace draft and limit, hydronic zone, three-phase rooftop, dual-fuel, ductless drain, high-head-pressure, insulation, zoning-static and heat-pump low-pressure scenarios. Acceptance verifies the fortieth case by title and selection. Structural, syntax and browser regression results pending.
+
+## V6.0 RC65
+RC64 run 50240789844 passed all ten acceptance suites in Chromium and WebKit. RC65 redesigns the visual system with a richer blue, teal and amber palette; gradient hero; elevated lesson and navigation cards; stronger control states; styled tables, forms and regulatory panels; sticky desktop navigation; reduced-motion support; responsive mobile polish; and a persistent accessible light/dark theme toggle. A new visual acceptance job verifies theme visibility, interaction, persistence and horizontal overflow in Chromium and WebKit. Regression result pending.
