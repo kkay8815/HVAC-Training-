@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [navigation, lesson, adaptive, calculator, exam, restore, toc, equipment, practical]
+        case: [navigation, lesson, adaptive, calculator, exam, restore, toc, equipment, practical, regulatory]
     env:
       TEST_CASE: ${{ matrix.case }}
     steps:
@@ -136,6 +136,17 @@ jobs:
                           page.evaluate("show("+str(lesson)+")")
                           page.locator("#"+selector).select_option(option)
                           assert expected in page.locator("#"+result).inner_text()
+                  if os.environ["TEST_CASE"] == "regulatory":
+                      page.evaluate("epaGuide41()")
+                      assert page.locator("#content details").count() >= 1
+                      for selector, option, result in [("recover54","2","recover54result"),("cert51","0","cert51result"),("aim52","1","aim52result")]:
+                          page.locator("#"+selector).evaluate("(el)=>{const d=el.closest('details');if(d)d.open=true}")
+                          page.locator("#"+selector).select_option(option)
+                          assert page.locator("#"+result).inner_text().strip()
+                      assert "R-113" in page.locator("#recover54result").inner_text()
+                      assert page.evaluate("questions38.filter(q=>q.id.startsWith('cert58-')).length===8")
+                      page.reload()
+                      assert page.locator("#content details").count() >= 1
                   assert not errors, errors
                   browser.close()
           PY
